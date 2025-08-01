@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulir Pendaftaran Magang</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 240px;
+      background-color: #0D47A1; /* updated blue */
+      color: white;
+      z-index: 1030;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .sidebar .menu-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .sidebar .nav-link i {
+      font-size: 1.25rem;
+      margin-right: 0.75rem;
+      line-height: 1;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 240px;
+      padding: 2rem 2rem 4rem 2rem;
+      min-height: 100vh;
+      background-color: #f8fafc;
+    }
+
+    /* Page title */
+    .page-title {
+      font-weight: 700;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      user-select: none;
+      color: #0D47A1;
+    }
+
+    /* Card container */
+    .form-card {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: #6b7280; /* gray-500 */
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+
+    /* Form labels */
+    label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      user-select: none;
+    }
+
+    /* Form controls */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea,
+    input[type="date"] {
+      background-color: #f3f4f6; /* gray-100 */
+      border: 1px solid #d1d5db; /* gray-300 */
+      border-radius: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      color: #374151; /* gray-700 */
+      width: 100%;
+      transition: border-color 0.2s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #0D47A1; /* updated blue */
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.3);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* File upload */
+    .file-upload {
+      border: 2px dashed #d1d5db;
+      border-radius: 0.375rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+    .file-upload:hover {
+      border-color: #0D47A1;
+      color: #0D47A1;
+    }
+    .file-upload input[type="file"] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+    }
+    .file-upload .upload-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+    .file-upload .upload-text {
+      user-select: none;
+    }
+    .file-upload .upload-subtext {
+      font-size: 0.75rem;
+      color: #9ca3af; /* gray-400 */
+      user-select: none;
+    }
+
+    /* Checkbox */
+    .form-check-label {
+      user-select: none;
+    }
+
+    /* Buttons */
+    .btn-draft {
+      background-color: #0D47A1; /* updated blue */
+      color: white;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .btn-draft:hover {
+      background-color: #0B3A82; /* updated darker blue */
+    }
+    .btn-submit {
+      background-color: #0D47A1; /* updated blue */
+      color: white;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .btn-submit:hover {
+      background-color: #0B3A82; /* updated darker blue */
+    }
+
+    /* Form row spacing */
+    .form-row {
+      margin-bottom: 1rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .sidebar .nav-link {
+        display: inline-flex;
+        margin-right: 1rem;
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">D3 Magang D3TI</div>
+    <div class="menu-title">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link"
+      ><i class="ri-dashboard-line"></i> Dashboard</a
+    >
+    <a href="pendaftaran.html" class="nav-link active"
+      ><i class="ri-file-list-line"></i> Pendaftaran</a
+    >
+    <a href="bimbingan.html" class="nav-link"
+      ><i class="ri-book-open-line"></i> Bimbingan</a
+    >
+    <a href="laporan.html" class="nav-link"
+      ><i class="ri-file-chart-line"></i> Laporan</a
+    >
+    <a href="sertifikat.html" class="nav-link"
+      ><i class="ri-award-line"></i> Sertifikat</a
+    >
+    <a href="login.html" class="nav-link"
+      ><i class="ri-logout-box-line"></i> Keluar</a
+    >
+  </div>
+
+  <main class="main-content">
+    <h1 class="page-title">Pendaftaran Magang</h1>
+    <div class="form-card">
+      <form>
+        <!-- Informasi Mahasiswa -->
+        <div class="mb-4">
+          <h2 class="section-title">Formulir Pendaftaran Magang</h2>
+          <p class="section-subtitle">
+            Isi semua informasi yang diperlukan untuk mengajukan permohonan magang
+          </p>
+        </div>
+
+        <fieldset class="mb-4">
+          <legend class="section-title">Informasi Mahasiswa</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nim" class="form-label">NIM *</label>
+              <input
+                type="text"
+                id="nim"
+                name="nim"
+                class="form-control"
+                value="24.01.5176"
+                readonly
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="nama" class="form-label">Nama Lengkap *</label>
+              <input
+                type="text"
+                id="nama"
+                name="nama"
+                class="form-control"
+                value="Dafa Ayman Zulfikar"
+                readonly
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Alamat Email *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                value="dafa_zulfikar@example.com"
+                readonly
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="telepon" class="form-label">Nomor Telepon *</label>
+              <input
+                type="tel"
+                id="telepon"
+                name="telepon"
+                class="form-control"
+                value="+62 812 3456 7890"
+                readonly
+                required
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Informasi Perusahaan -->
+        <fieldset class="mb-4">
+          <legend class="section-title">Informasi Perusahaan</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nama-perusahaan" class="form-label">Nama Perusahaan *</label>
+              <input
+                type="text"
+                id="nama-perusahaan"
+                name="nama-perusahaan"
+                class="form-control"
+                placeholder="Masukkan nama perusahaan"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="industri" class="form-label">Industri *</label>
+              <select id="industri" name="industri" class="form-select" required>
+                <option value="" disabled selected>Pilih Industri</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Keuangan">Keuangan</option>
+                <option value="Manufaktur">Manufaktur</option>
+                <option value="Pendidikan">Pendidikan</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="alamat-perusahaan" class="form-label">Alamat Perusahaan *</label>
+              <textarea
+                id="alamat-perusahaan"
+                name="alamat-perusahaan"
+                class="form-control"
+                placeholder="Masukkan alamat perusahaan"
+                rows="2"
+                required
+              ></textarea>
+            </div>
+            <div class="col-md-6">
+              <label for="nama-pembimbing" class="form-label">Nama Pembimbing *</label>
+              <input
+                type="text"
+                id="nama-pembimbing"
+                name="nama-pembimbing"
+                class="form-control"
+                placeholder="Masukkan nama pembimbing"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="email-pembimbing" class="form-label">Email Pembimbing *</label>
+              <input
+                type="email"
+                id="email-pembimbing"
+                name="email-pembimbing"
+                class="form-control"
+                placeholder="Masukkan email pembimbing"
+                required
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Detail Magang -->
+        <fieldset class="mb-4">
+          <legend class="section-title">Detail Magang</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="tanggal-mulai" class="form-label">Tanggal Mulai *</label>
+              <input
+                type="date"
+                id="tanggal-mulai"
+                name="tanggal-mulai"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="tanggal-selesai" class="form-label">Tanggal Selesai *</label>
+              <input
+                type="date"
+                id="tanggal-selesai"
+                name="tanggal-selesai"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label for="posisi-magang" class="form-label">Posisi Magang *</label>
+              <input
+                type="text"
+                id="posisi-magang"
+                name="posisi-magang"
+                class="form-control"
+                placeholder="mis., Magang Pengembang Perangkat Lunak"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label for="deskripsi-pekerjaan" class="form-label">Deskripsi Pekerjaan *</label>
+              <textarea
+                id="deskripsi-pekerjaan"
+                name="deskripsi-pekerjaan"
+                class="form-control"
+                placeholder="Jelaskan tanggung jawab dan tugas Anda"
+                rows="4"
+                required
+              ></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Dokumen yang Diperlukan -->
+        <fieldset class="mb-4">
+          <legend class="section-title">Dokumen yang Diperlukan</legend>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="surat-permohonan">Surat Permohonan *</label>
+              <div class="file-upload">
+                <div class="upload-icon">
+                  <i class="ri-upload-cloud-line"></i>
+                </div>
+                <div class="upload-text">Seret & lepas file atau klik untuk menjelajah</div>
+                <div class="upload-subtext">Format PDF, maks 2MB</div>
+                <input type="file" id="surat-permohonan" name="surat-permohonan" accept=".pdf" required />
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cv-resume">CV/Resume *</label>
+              <div class="file-upload">
+                <div class="upload-icon">
+                  <i class="ri-upload-cloud-line"></i>
+                </div>
+                <div class="upload-text">Seret & lepas file atau klik untuk menjelajah</div>
+                <div class="upload-subtext">Format PDF, maks 2MB</div>
+                <input type="file" id="cv-resume" name="cv-resume" accept=".pdf" required />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-check mb-4">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="accuracy-check"
+            required
+          />
+          <label class="form-check-label" for="accuracy-check">
+            Saya menyatakan bahwa semua informasi yang diberikan adalah akurat dan lengkap
+          </label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-3">
+          <button type="button" class="btn-draft">Simpan Draft</button>
+          <button type="submit" class="btn-submit">Kirim</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penilaian Magang D3TI</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+    }
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 240px;
+      background-color: #0D47A1; /* blue-800 */
+      color: white;
+      z-index: 1030;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .sidebar .menu-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease;
+    }
+    .sidebar .nav-link i {
+      font-size: 1.25rem;
+      margin-right: 0.75rem;
+      line-height: 1;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white;
+      text-decoration: none;
+    }
+    /* Main wrapper */
+    .main-wrapper {
+      margin-left: 220px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Topbar */
+    #topbar {
+      background-color: white;
+      color: #0D47A1;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      user-select: none;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    }
+    #topbar .avatar-circle {
+      width: 36px;
+      height: 36px;
+      background-color: #0D47A1; /* blue-600 */
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      user-select: none;
+    }
+    /* Main content */
+    main#main-content {
+      max-width: 960px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+      flex-grow: 1;
+    }
+    /* Card styles */
+    .card {
+      background-color: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+      color: #0D47A1; /* blue-800 */
+      user-select: none;
+    }
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+      user-select: none;
+    }
+    /* Penilaian Magang header */
+    .penilaian-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .penilaian-header-left {
+      user-select: none;
+    }
+    .penilaian-header-right {
+      text-align: right;
+      user-select: none;
+    }
+    .penilaian-header-right .grade-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #0D47A1; /* blue-600 */
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.5rem;
+      user-select: none;
+    }
+    .penilaian-header-right .score-number {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #0D47A1; /* blue-800 */
+      display: inline-block;
+      vertical-align: middle;
+      user-select: none;
+    }
+    /* Progress bar */
+    .progress {
+      height: 6px;
+      border-radius: 3px;
+      background-color: #e0e7ff;
+      margin-bottom: 0.5rem;
+    }
+    .progress-bar {
+      background-color: #0D47A1;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      color: #64748b;
+      user-select: none;
+    }
+    .progress-link {
+      color: #0D47A1;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      user-select: none;
+    }
+    .progress-link:hover {
+      text-decoration: underline;
+    }
+    /* Row for evaluation cards */
+    .evaluation-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .evaluation-card {
+      background-color: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      flex: 1 1 45%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1.5rem;
+      min-width: 280px;
+    }
+    .evaluation-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .evaluation-card-header-left {
+      user-select: none;
+    }
+    .evaluation-card-header-left h6 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      color: #0D47A1;
+    }
+    .evaluation-card-header-left .date,
+    .evaluation-card-header-left .evaluator {
+      font-size: 0.85rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+    .evaluation-card-header-left .date i,
+    .evaluation-card-header-left .evaluator i {
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+    .badge-selesai {
+      background-color: #d1fae5;
+      color: #065f46;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25em 0.5em;
+      border-radius: 0.375rem;
+      user-select: none;
+    }
+    .score-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #e0e7ff;
+      color: #0D47A1;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    /* Category list */
+    .category-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    .category-list li {
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      color: #334155;
+    }
+    .category-list li span {
+      color: #0D47A1;
+      font-weight: 700;
+      min-width: 60px;
+      text-align: right;
+      user-select: none;
+    }
+    /* Feedback box */
+    .feedback-box {
+      background-color: #f1f5f9;
+      border-radius: 0.375rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: #334155;
+      white-space: pre-line;
+      user-select: text;
+      margin-bottom: 1rem;
+    }
+    /* Button outline blue */
+    .btn-outline-blue {
+      color: #0D47A1;
+      border: 1px solid #0D47A1;
+      background-color: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.375rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-outline-blue:hover {
+      background-color: #0D47A1;
+      color: white;
+      text-decoration: none;
+    }
+    /* Evaluasi Akhir card */
+    .evaluation-final {
+      padding: 1.5rem 1.75rem;
+    }
+    .evaluation-final-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .evaluation-final-header-left h6 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      color: #0D47A1;
+    }
+    .evaluation-final-header-left .date,
+    .evaluation-final-header-left .evaluator {
+      font-size: 0.85rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+    .evaluation-final-header-left .date i,
+    .evaluation-final-header-left .evaluator i {
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+    .badge-dijadwalkan {
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25em 0.5em;
+      border-radius: 0.375rem;
+      user-select: none;
+    }
+    .badge-menunggu {
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25em 0.5em;
+      border-radius: 0.375rem;
+      user-select: none;
+    }
+    .evaluation-final-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #64748b;
+      user-select: none;
+    }
+    .evaluation-final-list li {
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .evaluation-final-list li span {
+      color: #64748b;
+      font-style: italic;
+      user-select: none;
+    }
+    .info-box {
+      background-color: #e0e7ff;
+      border-radius: 0.375rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: #0D47A1;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .btn-primary-blue {
+      background-color: #0D47A1;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      width: 100%;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+    .btn-primary-blue:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">Magang D3TI</div>
+    <div class="menu-title">Menu Utama</div>
+    <a href="persetujuan.html" class="nav-link"
+      ><i class="ri-checkbox-circle-line"></i> Persetujuan</a
+    >
+    <a href="penilaian.html" class="nav-link active"
+      ><i class="ri-bar-chart-line"></i> Penilaian</a
+    >
+    <a href="viewdata.html" class="nav-link"
+      ><i class="ri-database-2-line"></i> View Data</a
+    >
+    <a href="login.html" class="nav-link"
+      ><i class="ri-logout-box-line"></i> Keluar</a
+    >
+  </div>
+  <div class="main-wrapper">
+    <header id="topbar" role="banner">
+      <div>Penilaian</div>
+      <div class="avatar-circle" title="User Initials">DA</div>
+    </header>
+
+    <main id="main-content" role="main" tabindex="-1">
+      <section class="card" aria-labelledby="penilaian-title">
+        <div class="penilaian-header">
+          <div class="penilaian-header-left">
+            <h1 id="penilaian-title" class="card-title">Penilaian Magang</h1>
+            <div class="card-subtitle">Tech Solutions Inc. &bull; April - September 2023</div>
+          </div>
+          <div class="penilaian-header-right" aria-label="Nilai Keseluruhan">
+            <div class="grade-circle" aria-hidden="true">A</div>
+            <div class="score-number">90</div>
+          </div>
+        </div>
+        <div>
+          <div class="progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Status Penilaian">
+            <div class="progress-bar" style="width: 40%;"></div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="progress-text">2 dari 3 Penilaian Selesai</div>
+            <a href="#" class="progress-link">Lihat Detail</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="evaluation-row" aria-label="Evaluasi Tengah Semester dan Bulanan">
+        <article class="evaluation-card" aria-labelledby="eval-tengah-title">
+          <header class="evaluation-card-header">
+            <div class="evaluation-card-header-left">
+              <h6 id="eval-tengah-title">Evaluasi Tengah Semester</h6>
+              <div class="date"><i class="bi bi-calendar3"></i> 20 Mei 2023</div>
+              <div class="evaluator"><i class="bi bi-person-fill"></i> Penilai: David Wilson (Supervisor)</div>
+            </div>
+            <div><span class="badge-selesai">Selesai</span></div>
+          </header>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <strong>Nilai</strong>
+            <div class="score-circle" aria-label="Nilai Evaluasi Tengah Semester">85</div>
+          </div>
+          <ul class="category-list" aria-label="Kategori Penilaian Evaluasi Tengah Semester">
+            <li>Keterampilan Teknis <span>85/100</span></li>
+            <li>Kemampuan Problem Solving <span>90/100</span></li>
+            <li>Komunikasi <span>80/100</span></li>
+            <li>Kerja Tim <span>85/100</span></li>
+          </ul>
+          <div>
+            <strong>Umpan Balik</strong>
+            <div class="feedback-box">
+              Dafa menunjukkan kemajuan yang baik dalam proyek. Keterampilan teknis sangat baik, terutama dalam pengembangan backend dan database. Perlu sedikit peningkatan dalam komunikasi dengan tim. Secara keseluruhan, kinerja sangat memuaskan untuk evaluasi tengah semester.
+            </div>
+          </div>
+          <a href="#" class="btn-outline-blue" role="button" aria-label="Lihat Detail Lengkap Evaluasi Tengah Semester">
+            <i class="bi bi-eye"></i> Lihat Detail Lengkap
+          </a>
+        </article>
+
+        <article class="evaluation-card" aria-labelledby="eval-bulanan-title">
+          <header class="evaluation-card-header">
+            <div class="evaluation-card-header-left">
+              <h6 id="eval-bulanan-title">Evaluasi Bulanan (Mei)</h6>
+              <div class="date"><i class="bi bi-calendar3"></i> 31 Mei 2023</div>
+              <div class="evaluator"><i class="bi bi-person-fill"></i> Penilai: Sarah Johnson (Pembimbing)</div>
+            </div>
+            <div><span class="badge-selesai">Selesai</span></div>
+          </header>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <strong>Nilai</strong>
+            <div class="score-circle" aria-label="Nilai Evaluasi Bulanan Mei">95</div>
+          </div>
+          <ul class="category-list" aria-label="Kategori Penilaian Evaluasi Bulanan Mei">
+            <li>Kehadiran & Ketepatan Waktu <span>100/100</span></li>
+            <li>Kualitas Pekerjaan <span>90/100</span></li>
+            <li>Inisiatif <span>95/100</span></li>
+            <li>Kemajuan Proyek <span>95/100</span></li>
+          </ul>
+          <div>
+            <strong>Umpan Balik</strong>
+            <div class="feedback-box">
+              Dafa menunjukkan kinerja luar biasa selama bulan Mei. Selalu tepat waktu dan menyelesaikan tugas sebelum tenggat waktu. Proaktif dalam mengidentifikasi masalah dan menawarkan solusi. Implementasi fitur autentikasi sangat baik dengan mempertimbangkan aspek keamanan. Terus pertahankan kinerja yang baik ini.
+            </div>
+          </div>
+          <a href="#" class="btn-outline-blue" role="button" aria-label="Lihat Detail Lengkap Evaluasi Bulanan Mei">
+            <i class="bi bi-eye"></i> Lihat Detail Lengkap
+          </a>
+        </article>
+      </section>
+
+      <section class="card evaluation-final" aria-labelledby="eval-akhir-title">
+        <header class="evaluation-final-header">
+          <div class="evaluation-final-header-left">
+            <h6 id="eval-akhir-title">Evaluasi Akhir</h6>
+            <div class="date"><i class="bi bi-calendar3"></i> 25 September 2023</div>
+            <div class="evaluator"><i class="bi bi-person-fill"></i> Penilai: David Wilson &amp; Sarah Johnson</div>
+          </div>
+          <div class="d-flex flex-column align-items-end gap-2">
+            <span class="badge-dijadwalkan">Dijadwalkan</span>
+            <span class="badge-menunggu">Menunggu</span>
+          </div>
+        </header>
+        <ul class="evaluation-final-list" aria-label="Kategori Penilaian Evaluasi Akhir">
+          <li>Keterampilan Teknis <span>Belum dinilai</span></li>
+          <li>Kemampuan Problem Solving <span>Belum dinilai</span></li>
+          <li>Komunikasi &amp; Kerja Tim <span>Belum dinilai</span></li>
+          <li>Kualitas Proyek Akhir <span>Belum dinilai</span></li>
+          <li>Profesionalisme <span>Belum dinilai</span></li>
+        </ul>
+        <div class="info-box" role="region" aria-live="polite">
+          Evaluasi akhir akan dilakukan pada tanggal 25 September 2023. Pastikan untuk menyelesaikan semua tugas dan proyek akhir sebelum tanggal tersebut. Hasil evaluasi akhir akan menentukan nilai akhir dan sertifikat magang Anda.
+        </div>
+        <button class="btn-primary-blue" type="button" aria-label="Persiapkan Evaluasi Akhir">
+          <i class="bi bi-calendar-check"></i> Persiapkan Evaluasi Akhir
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bootstrap JS Bundle (Popper + Bootstrap JS) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

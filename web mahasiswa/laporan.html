@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Kegiatan Magang</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 240px;
+      background-color: #0D47A1; /* updated blue */
+      color: white;
+      z-index: 1030;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .sidebar .menu-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .sidebar .nav-link i {
+      font-size: 1.25rem;
+      margin-right: 0.75rem;
+      line-height: 1;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 240px;
+      padding: 2rem 2rem 4rem 2rem;
+      min-height: 100vh;
+      background-color: #f8fafc;
+    }
+
+    /* Page header */
+    .page-header {
+      margin-bottom: 1rem;
+    }
+    .page-header h1 {
+      font-weight: 700;
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+      user-select: none;
+      color: #0D47A1;
+    }
+    .page-header p {
+      font-size: 0.875rem;
+      color: #6b7280; /* gray-500 */
+      margin: 0;
+      user-select: none;
+    }
+
+    /* Filters and button container */
+    .filters-container {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-grow: 1;
+    }
+    .filters select,
+    .filters input[type="search"] {
+      min-width: 150px;
+      max-width: 200px;
+      font-size: 0.875rem;
+    }
+    .filters input[type="search"] {
+      flex-grow: 1;
+      max-width: none;
+    }
+
+    /* Button */
+    .btn-new-report {
+      background-color: #0D47A1; /* updated blue */
+      color: white;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .btn-new-report:hover {
+      background-color: #0B3A82; /* updated darker blue */
+    }
+
+    /* Table */
+    .table-container {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      padding: 1rem 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      color: #374151; /* gray-700 */
+    }
+    thead tr {
+      border-bottom: 2px solid #e5e7eb;
+    }
+    thead th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      user-select: none;
+    }
+    tbody tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+    tbody td {
+      padding: 0.75rem 1rem;
+      vertical-align: top;
+    }
+    tbody td.status-cell {
+      width: 120px;
+    }
+    tbody td.actions-cell {
+      width: 100px;
+      text-align: center;
+    }
+
+    /* Status badges */
+    .badge-approved {
+      background-color: #dcfce7; /* green-100 */
+      color: #22c55e; /* green-500 */
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      user-select: none;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .badge-pending {
+      background-color: #fef3c7; /* yellow-100 */
+      color: #f59e0b; /* yellow-500 */
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      user-select: none;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* Action buttons */
+    .action-btn {
+      background-color: #0D47A1; /* updated blue */
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .action-btn:hover {
+      background-color: #0B3A82; /* updated darker blue */
+    }
+    .action-btn i {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* Modal styles */
+    .modal-backdrop-custom {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-custom {
+      background: white;
+      border-radius: 0.5rem;
+      width: 480px;
+      max-width: 90vw;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      position: relative;
+      user-select: none;
+    }
+    .modal-header {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+      color: #1e40af;
+    }
+    .modal-breadcrumb {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 1rem;
+    }
+    .modal-breadcrumb span {
+      font-weight: 600;
+      color: #1e40af;
+    }
+    .modal-form label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: block;
+      margin-bottom: 0.25rem;
+      user-select: none;
+    }
+    .modal-form input[type="text"],
+    .modal-form input[type="date"],
+    .modal-form textarea,
+    .modal-form select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+      margin-bottom: 1rem;
+      resize: vertical;
+      color: #374151;
+      box-sizing: border-box;
+    }
+    .modal-form textarea {
+      min-height: 80px;
+    }
+    .modal-form input[type="radio"] {
+      margin-right: 0.5rem;
+      cursor: pointer;
+    }
+    .modal-form .radio-group {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .modal-form .file-upload {
+      border: 2px dashed #d1d5db;
+      border-radius: 0.375rem;
+      padding: 1rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: border-color 0.2s ease;
+      margin-bottom: 1rem;
+    }
+    .modal-form .file-upload:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+    .modal-form .file-upload input[type="file"] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+    }
+    .modal-form .file-upload .upload-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+    .modal-form .file-upload .upload-text {
+      user-select: none;
+    }
+    .modal-form .file-upload .upload-subtext {
+      font-size: 0.75rem;
+      color: #9ca3af; /* gray-400 */
+      user-select: none;
+    }
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .btn-cancel {
+      background-color: #f3f4f6; /* gray-100 */
+      color: #374151; /* gray-700 */
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .btn-cancel:hover {
+      background-color: #e5e7eb; /* gray-200 */
+    }
+    .btn-save {
+      background-color: #2563eb; /* blue-600 */
+      color: white;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .btn-save:hover {
+      background-color: #1d4ed8; /* blue-700 */
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .sidebar .nav-link {
+        display: inline-flex;
+        margin-right: 1rem;
+        margin-bottom: 0;
+      }
+      .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filters {
+        flex-grow: 0;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .filters select,
+      .filters input[type="search"] {
+        max-width: 100%;
+        min-width: auto;
+      }
+      .btn-new-report {
+        width: 100%;
+        justify-content: center;
+      }
+      .modal-custom {
+        width: 95vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">Magang D3TI</div>
+    <div class="menu-title">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link"
+      ><i class="ri-dashboard-line"></i> Dashboard</a
+    >
+    <a href="pendaftaran.html" class="nav-link"
+      ><i class="ri-file-list-line"></i> Pendaftaran</a
+    >
+    <a href="bimbingan.html" class="nav-link"
+      ><i class="ri-book-open-line"></i> Bimbingan</a
+    >
+    <a href="laporan.html" class="nav-link active"
+      ><i class="ri-file-chart-line"></i> Laporan</a
+    >
+    <a href="sertifikat.html" class="nav-link"
+      ><i class="ri-award-line"></i> Sertifikat</a
+    >
+    <a href="login.html" class="nav-link"
+      ><i class="ri-logout-box-line"></i> Keluar</a
+    >
+  </div>
+
+  <main class="main-content">
+    <header class="page-header">
+      <h1>Laporan Kegiatan</h1>
+      <p>Log Book Kegiatan Magang</p>
+      <p>Periode: April - September 2023</p>
+    </header>
+
+    <div class="filters-container">
+      <div class="filters">
+        <select aria-label="Filter Minggu" class="form-select">
+          <option selected>Minggu: Semua</option>
+          <option>Minggu 1</option>
+          <option>Minggu 2</option>
+          <option>Minggu 3</option>
+          <option>Minggu 4</option>
+          <option>Minggu 5</option>
+          <option>Minggu 6</option>
+        </select>
+        <select aria-label="Filter Bulan" class="form-select">
+          <option selected>Bulan: Mei 2023</option>
+          <option>April 2023</option>
+          <option>Juni 2023</option>
+          <option>Juli 2023</option>
+        </select>
+        <select aria-label="Filter Status" class="form-select">
+          <option selected>Status: Semua</option>
+          <option>Disetujui</option>
+          <option>Menunggu</option>
+          <option>Ditolak</option>
+        </select>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Cari laporan"
+          aria-label="Cari laporan"
+        />
+      </div>
+      <button class="btn-new-report" id="openModalBtn">
+        <i class="ri-add-line"></i> Laporan Baru
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Minggu</th>
+            <th>Kegiatan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10 Mei 2023</td>
+            <td>Minggu 5</td>
+            <td>
+              <strong>Implementasi API Autentikasi</strong><br />
+              Mengimplementasikan endpoint login, register, dan reset password menggunakan JWT.
+            </td>
+            <td class="status-cell">
+              <span class="badge-approved">Disetujui</span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn" title="Lihat">
+                <i class="ri-eye-line"></i>
+              </button>
+              <button class="action-btn" title="Edit">
+                <i class="ri-pencil-line"></i>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>9 Mei 2023</td>
+            <td>Minggu 5</td>
+            <td>
+              <strong>Desain Database</strong><br />
+              Merancang skema database untuk modul pengguna, autentikasi, dan otorisasi.
+            </td>
+            <td class="status-cell">
+              <span class="badge-approved">Disetujui</span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn" title="Lihat">
+                <i class="ri-eye-line"></i>
+              </button>
+              <button class="action-btn" title="Edit">
+                <i class="ri-pencil-line"></i>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>8 Mei 2023</td>
+            <td>Minggu 5</td>
+            <td>
+              <strong>Implementasi Komponen UI</strong><br />
+              Membuat komponen form login, register, dan reset password menggunakan React.
+            </td>
+            <td class="status-cell">
+              <span class="badge-approved">Disetujui</span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn" title="Lihat">
+                <i class="ri-eye-line"></i>
+              </button>
+              <button class="action-btn" title="Edit">
+                <i class="ri-pencil-line"></i>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>5 Mei 2023</td>
+            <td>Minggu 4</td>
+            <td>
+              <strong>Laporan Mingguan</strong><br />
+              Menyusun laporan mingguan untuk minggu ke-4 dan mengikuti sesi bimbingan.
+            </td>
+            <td class="status-cell">
+              <span class="badge-approved">Disetujui</span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn" title="Lihat">
+                <i class="ri-eye-line"></i>
+              </button>
+              <button class="action-btn" title="Edit">
+                <i class="ri-pencil-line"></i>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>12 Mei 2023</td>
+            <td>Minggu 6</td>
+            <td>
+              <strong>Integrasi API dengan Frontend</strong><br />
+              Mengintegrasikan API autentikasi dengan komponen UI login dan register.
+            </td>
+            <td class="status-cell">
+              <span class="badge-pending">Menunggu</span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn" title="Lihat">
+                <i class="ri-eye-line"></i>
+              </button>
+              <button class="action-btn" title="Edit">
+                <i class="ri-pencil-line"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop-custom" id="modalBackdrop">
+    <div class="modal-custom" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header" id="modalTitle">Tambah Laporan Kegiatan</div>
+      <div class="modal-breadcrumb">
+        Laporan Kegiatan > <span>Laporan Baru</span>
+      </div>
+      <form class="modal-form" id="laporanForm" novalidate>
+        <label for="tanggal">Tanggal *</label>
+        <input type="date" id="tanggal" name="tanggal" required placeholder="DD/MM/YYYY" />
+
+        <label for="mingguKe">Minggu Ke *</label>
+        <select id="mingguKe" name="mingguKe" required>
+          <option value="" disabled selected>Pilih minggu</option>
+          <option value="1">Minggu 1</option>
+          <option value="2">Minggu 2</option>
+          <option value="3">Minggu 3</option>
+          <option value="4">Minggu 4</option>
+          <option value="5">Minggu 5</option>
+          <option value="6">Minggu 6</option>
+        </select>
+
+        <label for="kegiatan">Kegiatan *</label>
+        <input type="text" id="kegiatan" name="kegiatan" required placeholder="Masukkan judul kegiatan" />
+
+        <label for="deskripsi">Deskripsi Kegiatan *</label>
+        <textarea id="deskripsi" name="deskripsi" required placeholder="Jelaskan detail kegiatan yang dilakukan"></textarea>
+
+        <label>Status *</label>
+        <div class="radio-group">
+          <label><input type="radio" name="status" value="selesai" checked /> Selesai</label>
+          <label><input type="radio" name="status" value="ongoing" /> Ongoing</label>
+          <label><input type="radio" name="status" value="menunggu" /> Menunggu</label>
+        </div>
+
+        <label for="lampiran">Lampiran (opsional)</label>
+        <div class="file-upload">
+          <div class="upload-icon">
+            <i class="ri-upload-cloud-line"></i>
+          </div>
+          <div class="upload-text">Drag & drop file atau klik untuk memilih</div>
+          <input type="file" id="lampiran" name="lampiran" />
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn-cancel" id="cancelBtn">Batal</button>
+          <button type="submit" class="btn-save">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const openModalBtn = document.getElementById('openModalBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const laporanForm = document.getElementById('laporanForm');
+
+    openModalBtn.addEventListener('click', () => {
+      modalBackdrop.style.display = 'flex';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+      laporanForm.reset();
+    });
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        modalBackdrop.style.display = 'none';
+        laporanForm.reset();
+      }
+    });
+
+    laporanForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Here you can add form validation and submission logic
+      alert('Laporan disimpan!');
+      modalBackdrop.style.display = 'none';
+      laporanForm.reset();
+    });
+  </script>
+</body>
+</html>
